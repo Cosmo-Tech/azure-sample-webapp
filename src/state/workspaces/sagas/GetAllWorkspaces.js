@@ -34,7 +34,13 @@ export function* getAllWorkspaces(organizationId) {
   const { data } = yield call(Api.Workspaces.listWorkspaces, organizationId);
   WorkspacesUtils.patchWorkspacesIfLocalConfigExists(data);
   for (const workspace of data) {
-    const { data: membersAndGroups } = yield call(Api.Workspaces.getWorkspaceMembers, organizationId, workspace.id);
+    let membersAndGroups;
+    try {
+      const response = yield call(Api.Workspaces.getWorkspaceMembers, organizationId, workspace.id);
+      membersAndGroups = response.data;
+    } catch {
+      membersAndGroups = {};
+    }
 
     const { users, groups } = SecurityUtils.getResourceUsersAndGroups(
       workspace?.security?.accessControlList,
