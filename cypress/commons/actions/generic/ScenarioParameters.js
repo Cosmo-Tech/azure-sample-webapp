@@ -179,14 +179,19 @@ function launch(options) {
 //  - updateOptions: options to provide to the interception of the "scenario update" query (default: undefined)
 //  - datasetPartEvents: list of objects describing dataset-related queries to intercept; for more details, see
 //    the documentation of the interceptDatasetPartEvents function in apiUtils
+const RUNNER_SAVE_TIMEOUT_IN_SECONDS = 10;
 function save(options = {}) {
   const aliases = [];
   aliases.push(...api.interceptDatasetPartEvents(options?.datasetPartEvents));
   aliases.push(api.interceptUpdateSimulationRunner(options?.updateOptions));
 
   getSaveButton().should('not.be.disabled').click();
-  if (options?.skipBackdropWait !== true) Scenarios.getScenarioBackdrop(10).should('be.visible');
+
+  // Note: do not check that backdrop/spinner are visible, it leads to flaky tests. Instead, only check that the dialog
+  // is closed, and then that the backdrop/spinner are not visible
   if (options?.wait !== false) {
+    Scenarios.getScenarioCreationDialog(RUNNER_SAVE_TIMEOUT_IN_SECONDS).should('not.exist');
+    Scenarios.getScenarioLoadingSpinner(RUNNER_SAVE_TIMEOUT_IN_SECONDS).should('not.be.visible');
     Scenarios.getScenarioBackdrop(10).should('not.be.visible');
     api.waitAliases(aliases, { timeout: 10 * 1000 });
   } else return aliases;

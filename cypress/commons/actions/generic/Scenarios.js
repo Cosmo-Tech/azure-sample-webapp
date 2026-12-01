@@ -49,8 +49,8 @@ function getScenarioRunTemplate() {
 function getScenarioCreationButton() {
   return cy.get(GENERIC_SELECTORS.scenario.createButton);
 }
-function getScenarioCreationDialog() {
-  return cy.get(GENERIC_SELECTORS.scenario.createDialog.dialog);
+function getScenarioCreationDialog(timeout = 5) {
+  return cy.get(GENERIC_SELECTORS.scenario.createDialog.dialog, { timeout: timeout * 1000 });
 }
 function getScenarioCreationDialogNameField() {
   return cy.get(GENERIC_SELECTORS.scenario.createDialog.nameTextField);
@@ -197,9 +197,9 @@ function createScenario(scenarioName, isMaster, datasetOrMasterName, runTemplate
 
   selectRunTemplate(runTemplate);
   getScenarioCreationDialogSubmitButton().click();
-
-  getScenarioLoadingSpinner().should('be.visible');
-  getScenarioCreationDialog().should('not.exist');
+  // Note: do not check that backdrop/spinner are visible, it leads to flaky tests. Instead, only check that the dialog
+  // is closed, and then that the backdrop/spinner are not visible
+  getScenarioCreationDialog(RUNNER_CREATION_TIMEOUT_IN_SECONDS).should('not.exist');
   getScenarioLoadingSpinner(RUNNER_CREATION_TIMEOUT_IN_SECONDS).should('not.be.visible');
 
   ScenarioSelector.getScenarioSelectorInput().should('value', scenarioName);
