@@ -66,6 +66,18 @@ describe('Workspace restricted access', () => {
     Workspaces.getNoWorkspacePlaceholder().should('be.visible');
   });
 
+  // Note: the 403 error returned by /members for workspace viewers simulate the actual behavior of the API
+  it('keeps a viewer workspace available when /members returns 403', () => {
+    PRIVATE_WORKSPACE.security = { default: 'viewer', accessControlList: [] };
+    stub.setWorkspaceMembers(PRIVATE_WORKSPACE.id, {
+      statusCode: 403,
+      body: { title: 'Forbidden', status: 403 },
+    });
+    Login.login();
+    Workspaces.getNoWorkspacePlaceholder().should('not.exist');
+    Scenarios.getScenarioCreationButton().should('be.visible').should('be.disabled');
+  });
+
   it('can resolve viewer role from workspace default role', () => {
     PRIVATE_WORKSPACE.security = { default: 'viewer', accessControlList: [] };
     stub.setWorkspaceMembers(PRIVATE_WORKSPACE.id, { users: [], groups: [] });
