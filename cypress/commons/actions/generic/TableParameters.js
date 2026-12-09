@@ -219,7 +219,7 @@ function editStringCell(getTableElement, colName, rowIndex, newValue) {
   if (newValue.length === 0) return clearStringCell(getTableElement, colName, rowIndex);
 
   // Add a wait for allow grid to finish refreshing before getCell
-  // eslint-disable-next-line cypress/no-unnecessary-waiting
+  // eslint-disable-next-line cypress/no-unnecessary-waiting,sonarjs/no-fixed-wait-in-tests
   cy.wait(0);
 
   // Entering and leaving the edition mode cause re-renders of the cell element in the DOM, hence the need for multiple
@@ -232,7 +232,7 @@ function editStringCell(getTableElement, colName, rowIndex, newValue) {
 
 function clearStringCell(getTableElement, colName, rowIndex, useDelKey = false) {
   // Add a wait for allow grid to finish refreshing before getCell
-  // eslint-disable-next-line cypress/no-unnecessary-waiting
+  // eslint-disable-next-line cypress/no-unnecessary-waiting,sonarjs/no-fixed-wait-in-tests
   cy.wait(0);
 
   if (useDelKey) {

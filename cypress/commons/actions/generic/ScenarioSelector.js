@@ -50,7 +50,7 @@ function checkValidationStatusInScenarioSelector(searchStr, scenarioId, expected
 }
 
 function writeInScenarioSelectorInput(searchStr) {
-  // eslint-disable-next-line cypress/no-unnecessary-waiting
+  // eslint-disable-next-line cypress/no-unnecessary-waiting,sonarjs/no-fixed-wait-in-tests
   cy.wait(0); // Prevent refresh in progress
   getScenarioSelectorInput().should('not.be.disabled');
   getScenarioSelectorInput()

@@ -1,7 +1,6 @@
 // Copyright (c) Cosmo Tech.
 // Licensed under the MIT license.
 
-// eslint-disable-next-line sonarjs/pseudo-random -- weak random function is safe for our cypress tests
 const getRandom = () => Math.random();
 
 const randomStr = (stringLength) => {
